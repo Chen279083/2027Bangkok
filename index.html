@@ -178,6 +178,27 @@
 @media(max-width:350px){.header-title{font-size:41px}.header{min-height:190px;padding:25px 16px 19px}.page-scroll{padding-left:12px;padding-right:12px}.flight-time{font-size:10px}.flight-info{font-size:8px}.day-tab{padding:8px 4px}.shopping-item{gap:4px}.qty-btn{width:22px}}
 :root{--outer:#e3dfd3;--cream:#f6f1e5;--warm-white:#f8f5ed;--card-bg:#fffdf7;--text-dark:#263e34;--text-mid:#53645a;--text-soft:#68766a;--lavender:#315a48;--lavender-light:#e8eee4;--lavender-mid:#8ca696;--baby-blue:#af8a45;--baby-blue-light:#f2e7ce;--baby-blue-mid:#d6b878;--border:#ded8c7;--onaccent:#fffdf7;--radius:5px;--radius-sm:4px;--shadow:0 3px 9px #493e2310;--shadow-sm:0 2px 8px #493e2310;} .header{background:#254638;color:#fff3d8;padding:34px 29px 26px}.header-label,.header-sub,.header-title,.hero-thai{color:#f9edcf}.header-label{color:#d7b875}.date-chip{color:#f8eac9;border:1px solid #d7b87580;background:#183c2c50}.hero-index{color:#e0c58c}.flight-ticket{position:relative;border-top:3px double #b79b63}.day-num{border-right:1px solid var(--border);padding-right:9px}.section-title{border-bottom:1px solid #d8cbb2;padding-bottom:7px}.section-title small{color:#78623b}.nav-item.active .nav-dot{height:3px;width:7px;transform:rotate(45deg)}
 .songwat-shops{margin-top:10px;border-top:1px solid var(--border)}.songwat-shop{padding:10px 0;border-bottom:1px solid var(--border)}.songwat-shop:last-child{border-bottom:0;padding-bottom:0}.songwat-shop-name{font-family:var(--display);font-size:14px;font-weight:600;color:var(--text-dark)}
+
+/* Mobile readability: keep the ticket inside its card at every phone width. */
+.flight-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.72fr) minmax(0,1fr);column-gap:8px;align-items:end}
+.flight-col,.flight-arrow{min-width:0;width:auto;max-width:100%}
+.flight-arrow{padding:0 3px 17px;transform:none}
+.flight-time{white-space:normal;line-height:1.5;font-variant-numeric:tabular-nums}
+.flight-date,.flight-clock{display:block;white-space:nowrap}
+.flight-info{text-align:center;line-height:1.4;letter-spacing:.2px}
+.flight-line{max-width:100%}
+@media(max-width:375px){
+  .flight-ticket{padding-left:13px;padding-right:13px}
+  .flight-row{column-gap:6px;grid-template-columns:minmax(0,1fr) minmax(0,.65fr) minmax(0,1fr)}
+  .flight-city{font-size:24px}
+  .flight-time{font-size:10px}
+  .flight-info{font-size:8px}
+  .section-title{gap:6px}
+  .section-title small{letter-spacing:.9px}
+  #day-tabs{gap:4px}
+  #day-tabs .day-tab{padding-left:2px;padding-right:2px;font-size:11px}
+}
+
 </style>
 </head>
 <body>
@@ -193,8 +214,8 @@
 <div class="page active" id="page-overview"><div class="page-scroll">
 <div class="section-title"><span>航班資訊</span><small>01 / FLIGHTS</small></div>
 <div class="card flight-ticket">
-  <div class="flight-row"><div class="flight-col left"><div class="flight-badge">去程</div><div class="flight-city">TPE</div><div class="flight-time">01/08 (五) · 21:20 · T1</div></div><div class="flight-arrow"><div class="flight-info">SL395</div><div class="flight-line"></div><div class="flight-info">泰國獅子航空</div></div><div class="flight-col right"><div class="flight-city">DMK</div><div class="flight-time">01/09 (六) · 00:15 · T1</div></div></div>
-  <div class="flight-row"><div class="flight-col left"><div class="flight-badge">回程</div><div class="flight-city">DMK</div><div class="flight-time">01/13 (三) · 03:00 · T1</div></div><div class="flight-arrow"><div class="flight-info">SL396</div><div class="flight-line"></div><div class="flight-info">泰國獅子航空</div></div><div class="flight-col right"><div class="flight-city">TPE</div><div class="flight-time">01/13 (三) · 07:50 · T1</div></div></div>
+  <div class="flight-row"><div class="flight-col left"><div class="flight-badge">去程</div><div class="flight-city">TPE</div><div class="flight-time"><span class="flight-date">01/08 (五)</span><span class="flight-clock">21:20 · T1</span></div></div><div class="flight-arrow"><div class="flight-info">SL395</div><div class="flight-line"></div><div class="flight-info">泰國獅子航空</div></div><div class="flight-col right"><div class="flight-city">DMK</div><div class="flight-time"><span class="flight-date">01/09 (六)</span><span class="flight-clock">00:15 · T1</span></div></div></div>
+  <div class="flight-row"><div class="flight-col left"><div class="flight-badge">回程</div><div class="flight-city">DMK</div><div class="flight-time"><span class="flight-date">01/13 (三)</span><span class="flight-clock">03:00 · T1</span></div></div><div class="flight-arrow"><div class="flight-info">SL396</div><div class="flight-line"></div><div class="flight-info">泰國獅子航空</div></div><div class="flight-col right"><div class="flight-city">TPE</div><div class="flight-time"><span class="flight-date">01/13 (三)</span><span class="flight-clock">07:50 · T1</span></div></div></div>
 </div>
 <div class="section-title"><span>住宿資訊</span><small>02 / ACCOMMODATION</small></div>
 <div class="card stay-card"><div class="stay-item"><div class="stay-dot"></div><div><div class="stay-dates">01/09 — 01/13 · 4 晚</div><div class="stay-name">Saan Hotel Sathorn</div><a class="stay-link" href="https://maps.app.goo.gl/DjB9JbGxsxiLog2F8" target="_blank" rel="noopener noreferrer">Google Maps</a></div></div></div>
