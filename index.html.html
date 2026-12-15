@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Bangkok 2027 | 古典泰韻</title>
+
+<meta name="apple-mobile-web-app-title" content="Bangkok 2027">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f6f1e5">
+<meta name="mobile-web-app-capable" content="yes">
+
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+TC:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lavender: #b8a9d9; --lavender-light: #e8e2f5; --lavender-mid: #cfc4e8;
+    --baby-blue: #a8c8e8; --baby-blue-light: #daeaf7; --baby-blue-mid: #bcd8f0;
+    --cream: #faf8f5; --warm-white: #f7f5f0;
+    --text-dark: #2d2a35; --text-mid: #6b6575; --text-soft: #9e97ac;
+    --card-bg: #ffffff; --border: #ede9f5;
+    --shadow: 0 4px 20px rgba(184,169,217,0.15); --shadow-sm: 0 2px 10px rgba(184,169,217,0.12);
+    --radius: 20px; --radius-sm: 12px; --font: 'M PLUS Rounded 1c', sans-serif;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { font-family:var(--font); background:var(--cream); color:var(--text-dark); min-height:100vh; max-width:430px; margin:0 auto; overflow-x:hidden; }
+
+  .header { background:linear-gradient(135deg,#c9bde8 0%,#b8cfe8 100%); padding:52px 24px 28px; position:relative; overflow:hidden; }
+  .header::before { content:''; position:absolute; top:-40px; right:-40px; width:180px; height:180px; border-radius:50%; background:rgba(255,255,255,0.18); }
+  .header::after { content:''; position:absolute; bottom:-30px; left:30px; width:100px; height:100px; border-radius:50%; background:rgba(255,255,255,0.12); }
+  .header-label { font-size:11px; font-weight:500; letter-spacing:3px; color:rgba(255,255,255,0.8); text-transform:uppercase; margin-bottom:6px; }
+  .header-title { font-size:30px; font-weight:800; color:#fff; line-height:1.1; letter-spacing:-0.5px; }
+  .header-sub { font-size:13px; color:rgba(255,255,255,0.85); margin-top:6px; }
+  .header-dates { margin-top:16px; display:flex; gap:8px; flex-wrap:wrap; }
+  .date-chip { background:rgba(255,255,255,0.3); backdrop-filter:blur(8px); border-radius:20px; padding:5px 14px; font-size:12px; color:#fff; font-weight:500; border:1px solid rgba(255,255,255,0.3); }
+
+  .page { display:none; }
+  .page.active { display:block; }
+  .section-title { font-size:13px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--text-soft); margin:24px 0 12px; }
+  .card { background:var(--card-bg); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow); margin-bottom:12px; border:1px solid rgba(184,169,217,0.15); }
+
+  .flight-row { display:flex; align-items:center; padding:16px 0; width:100%; }
+  .flight-row+.flight-row { border-top:1px dashed var(--border); }
+  .flight-col { flex:0 0 30%; }
+  .flight-col.left { text-align:left; }
+  .flight-col.right { text-align:right; }
+  .flight-arrow { flex:0 0 40%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0 4px; transform:translateY(8px); }
+  .flight-city { font-size:22px; font-weight:800; color:var(--text-dark); letter-spacing:-1px; line-height:1; margin-bottom:4px; }
+  .flight-time { font-size:11px; color:var(--text-mid); font-weight:500; white-space:nowrap; }
+  .flight-line { width:100%; height:1px; background:linear-gradient(90deg,var(--lavender),var(--baby-blue)); position:relative; margin:6px 0; }
+  .flight-line::after { content:''; position:absolute; right:-2px; top:-3px; width:7px; height:7px; border-radius:50%; background:var(--baby-blue); }
+  .flight-info { font-size:10px; color:var(--text-soft); font-weight:500; letter-spacing:0.5px; }
+  .flight-badge { display:inline-block; background:var(--lavender-light); color:var(--lavender); border-radius:6px; padding:2px 8px; font-size:10px; font-weight:700; margin-bottom:6px; }
+  .badge-ghost { visibility:hidden; pointer-events:none; }
+
+  .stay-item { display:flex; gap:12px; padding:12px 0; align-items:flex-start; }
+  .stay-item+.stay-item { border-top:1px solid var(--border); }
+  .stay-dot { width:10px; height:10px; border-radius:50%; margin-top:5px; flex-shrink:0; }
+  .stay-dates { font-size:11px; color:var(--text-soft); font-weight:500; margin-bottom:3px; }
+  .stay-name { font-size:14px; font-weight:700; }
+  .stay-link { display:inline-block; margin-top:6px; font-size:11px; font-weight:600; color:var(--lavender); text-decoration:none; background:var(--lavender-light); padding:4px 12px; border-radius:20px; }
+
+  .day-tabs { display:grid; grid-template-columns:repeat(var(--tab-count,4), minmax(0,1fr)); gap:6px; padding-bottom:0; margin-bottom:16px; width:100%; }
+  .day-tabs::-webkit-scrollbar { display:none; }
+  .day-tab { width:100%; min-width:0; padding:8px 6px; border-radius:20px; font-size:12px; font-weight:700; cursor:pointer; background:var(--card-bg); color:var(--text-soft); border:1.5px solid var(--border); font-family:var(--font); transition:all 0.2s ease; text-align:center; line-height:1.15; }
+  .day-tab.active { background:linear-gradient(135deg,var(--lavender),var(--baby-blue)); color:#fff; border-color:transparent; }
+
+  .schedule-item { display:flex; gap:14px; margin-bottom:10px; position:relative; }
+  .schedule-time-col { width:52px; flex-shrink:0; padding-top:4px; }
+  .schedule-time { font-size:11px; font-weight:700; color:var(--text-mid); }
+  .schedule-line-col { display:flex; flex-direction:column; align-items:center; width:16px; flex-shrink:0; }
+  .schedule-dot { width:10px; height:10px; border-radius:50%; background:var(--lavender); flex-shrink:0; margin-top:5px; z-index:1; }
+  .schedule-dot.blue { background:var(--baby-blue); }
+  .schedule-connector { flex:1; width:2px; background:var(--border); margin-top:3px; }
+  .schedule-card { flex:1; background:var(--card-bg); border-radius:var(--radius-sm); padding:12px 14px; margin-bottom:10px; border:1px solid rgba(184,169,217,0.2); box-shadow:var(--shadow-sm); }
+  .schedule-place { font-size:14px; font-weight:700; color:var(--text-dark); margin-bottom:4px; }
+  .transport-tag { display:inline-flex; align-items:center; gap:4px; background:var(--baby-blue-light); color:#4a7fa8; border-radius:8px; padding:3px 9px; font-size:10px; font-weight:600; margin-right:4px; margin-top:2px; }
+  .transport-tag.purple { background:var(--lavender-light); color:#7a5da8; }
+  .transport-tag.green { background:#e2f5e8; color:#4a8a5a; }
+  .time-tag { font-size:10px; color:var(--text-soft); margin-top:4px; font-weight:400; }
+  .naver-btn { display:inline-block; margin-top:6px; font-size:10px; font-weight:700; color:#03c75a; text-decoration:none; background:#e8f9ee; padding:3px 10px; border-radius:8px; border:1px solid #b8edcd; }
+
+  .total-card { background:linear-gradient(135deg,var(--lavender),var(--baby-blue)); border-radius:var(--radius); padding:20px 24px; color:#fff; margin-bottom:16px; }
+  .total-amount { font-size:34px; font-weight:800; letter-spacing:-1px; }
+  .form-input { width:100%; border:1.5px solid var(--border); border-radius:12px; padding:10px 14px; font-size:14px; font-family:var(--font); color:var(--text-dark); background:var(--warm-white); margin-bottom:12px; outline:none; }
+  .currency-container { display:flex; border-radius:12px; overflow:hidden; border:1.5px solid var(--border); background:var(--warm-white); height:44px; padding:3px; }
+  .cur-btn { flex:1; border:none; background:transparent; cursor:pointer; font-weight:800; font-size:12px; color:var(--text-soft); transition:all 0.3s ease; border-radius:9px; font-family:var(--font); }
+  .cur-btn.active { background:linear-gradient(135deg,var(--lavender),var(--baby-blue)); color:#fff; box-shadow:0 2px 8px rgba(184,169,217,0.3); }
+  .add-btn { width:100%; background:linear-gradient(135deg,var(--lavender),var(--baby-blue)); color:#fff; border:none; border-radius:14px; padding:13px; font-size:14px; font-weight:700; cursor:pointer; margin-top:12px; font-family:var(--font); }
+  .expense-item { background:var(--card-bg); border-radius:var(--radius-sm); padding:14px 16px; margin-bottom:8px; display:flex; align-items:center; justify-content:space-between; box-shadow:var(--shadow-sm); border:1px solid var(--border); }
+  .expense-delete { background:#ffe8e8; color:#c06060; border:none; border-radius:8px; padding:6px 10px; font-size:12px; cursor:pointer; font-weight:600; font-family:var(--font); }
+
+  /* 準備清單通用 */
+  .luggage-item, .shopping-item {
+    background:var(--card-bg); border-radius:var(--radius-sm); padding:12px 14px;
+    margin-bottom:8px; display:flex; align-items:center; gap:10px;
+    box-shadow:var(--shadow-sm); border:1px solid var(--border);
+    transition: opacity 0.15s, transform 0.15s;
+    user-select: none; -webkit-user-select: none;
+  }
+  /* 拖曳中的樣式 */
+  .luggage-item.dragging, .shopping-item.dragging {
+    opacity: 0.4;
+    transform: scale(0.98);
+  }
+  /* 拖曳目標的插入指示線 */
+  .luggage-item.drag-over, .shopping-item.drag-over {
+    border-top: 2px solid var(--lavender);
+  }
+
+  .luggage-check { width:22px; height:22px; border-radius:6px; border:2px solid var(--lavender-mid); flex-shrink:0; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.15s; }
+  .luggage-check.checked { background:linear-gradient(135deg,var(--lavender),var(--baby-blue)); border-color:transparent; }
+  .check-mark { display:none; color:#fff; font-size:12px; font-weight:800; }
+  .luggage-check.checked .check-mark { display:block; }
+  .luggage-name { flex:1; font-size:14px; font-weight:500; }
+  .luggage-name.done { color:var(--text-soft); text-decoration:line-through; }
+  .qty-control { display:flex; align-items:center; gap:8px; margin-right:5px; }
+  .qty-btn { width:26px; height:26px; border-radius:8px; border:1.5px solid var(--border); background:var(--warm-white); font-size:16px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--text-mid); line-height:1; font-family:var(--font); }
+  .qty-num { font-size:13px; font-weight:800; min-width:18px; text-align:center; color:var(--text-dark); }
+
+  /* 拖曳把手 */
+  .drag-handle {
+    flex-shrink:0;
+    width:20px;
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+    align-items:center;
+    justify-content:center;
+    cursor:grab;
+    padding:4px 2px;
+    opacity:0.35;
+  }
+  .drag-handle:active { cursor:grabbing; }
+  .drag-handle span {
+    display:block;
+    width:14px; height:2px;
+    background:var(--text-soft);
+    border-radius:2px;
+  }
+
+  /* 購買清單專屬 */
+  .photo-upload-btn { flex-shrink:0; width:44px; height:44px; border-radius:12px; background:var(--lavender-light); border:1.5px solid var(--lavender-mid); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:background 0.2s; }
+  .photo-upload-btn:active { background:var(--lavender-mid); }
+  .photo-upload-btn svg { width:20px; height:20px; }
+  .photo-preview-wrap { position:relative; width:54px; height:54px; border-radius:10px; overflow:hidden; border:1.5px solid var(--lavender-mid); flex-shrink:0; background:var(--lavender-light); display:flex; align-items:center; justify-content:center; }
+  .photo-preview-wrap img { width:100%; height:100%; object-fit:cover; display:block; }
+  .photo-preview-wrap .remove-photo { position:absolute; top:2px; right:2px; width:16px; height:16px; background:rgba(0,0,0,0.45); border-radius:50%; color:#fff; font-size:10px; font-weight:800; display:flex; align-items:center; justify-content:center; cursor:pointer; line-height:1; border:none; }
+  .shopping-thumb { width:52px; height:52px; border-radius:10px; object-fit:cover; flex-shrink:0; border:1.5px solid var(--lavender-mid); cursor:pointer; background:var(--lavender-light); }
+  .shopping-thumb-placeholder { width:52px; height:52px; border-radius:10px; flex-shrink:0; border:1.5px dashed var(--lavender-mid); background:var(--lavender-light); display:flex; align-items:center; justify-content:center; }
+  .shopping-thumb-placeholder svg { width:20px; height:20px; opacity:0.4; }
+
+  .lightbox { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.72); z-index:999; align-items:center; justify-content:center; }
+  .lightbox.open { display:flex; }
+  .lightbox img { max-width:88vw; max-height:80vh; border-radius:16px; object-fit:contain; box-shadow:0 8px 40px rgba(0,0,0,0.4); }
+  .lightbox-close { position:absolute; top:20px; right:20px; width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,0.2); border:none; color:#fff; font-size:20px; cursor:pointer; display:flex; align-items:center; justify-content:center; font-family:var(--font); }
+
+  .bottom-nav { position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:430px; background:rgba(255,255,255,0.92); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border-top:1px solid rgba(184,169,217,0.2); padding:10px 0 calc(15px + env(safe-area-inset-bottom)); display:flex; justify-content:space-around; z-index:100; }
+  .nav-item { display:flex; flex-direction:column; align-items:center; gap:2px; cursor:pointer; background:none; border:none; font-family:var(--font); width:25%; }
+  .nav-dot { width:5px; height:5px; border-radius:50%; background:transparent; margin-top:2px; }
+  .nav-item.active .nav-label { color:var(--lavender); }
+  .nav-item.active .nav-dot { background:var(--lavender); }
+  .nav-label { font-size:11px; font-weight:600; color:var(--text-soft); }
+  .page-scroll { height:calc(100vh - 160px); overflow-y:auto; padding:20px 16px calc(120px + env(safe-area-inset-bottom)); scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .page-scroll::-webkit-scrollbar { display:none; }
+  .day-label-bar { background:linear-gradient(90deg,var(--lavender-light),var(--baby-blue-light)); border-radius:10px; padding:8px 14px; margin-bottom:14px; font-size:13px; font-weight:700; color:var(--text-mid); }
+  .empty-state { text-align:center; color:var(--text-soft); font-size:13px; padding:30px; }
+  .add-expense-card { background:var(--card-bg); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow); margin-bottom:12px; border:1px solid var(--border); }
+
+:root{--font:'IBM Plex Sans','IBM Plex Sans TC','Noto Sans CJK TC',sans-serif;--display:'Noto Serif TC','Noto Serif CJK TC','Songti TC',serif;--thai:'IBM Plex Sans Thai',sans-serif;}
+*{box-sizing:border-box}html{background:var(--outer)}body{width:100%;max-width:480px;height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden;background:var(--cream);font-size:14px;box-shadow:0 0 50px #0002;}
+.header{flex-shrink:0;min-height:210px;padding:32px 22px 23px;isolation:isolate;position:relative;overflow:hidden;}
+.header:before,.header:after{content:none}.hero-art{position:absolute;z-index:-1;right:0;bottom:0;width:100%;height:100%;pointer-events:none}.header-label{font-family:var(--font);font-size:10px;font-weight:500;letter-spacing:2.4px;margin-bottom:7px}.header-title{font-family:var(--display);font-weight:500;letter-spacing:-1.8px;font-size:49px;line-height:1.03}.header-sub{font-size:13px;font-family:var(--display);letter-spacing:1.1px;margin-top:9px}.header-dates{margin-top:18px}.date-chip{font-family:var(--font);font-weight:500;border-radius:0;padding:5px 10px;letter-spacing:.9px;backdrop-filter:none;font-size:11px}.hero-thai{position:absolute;top:24px;right:22px;font-family:var(--thai);font-size:14px;letter-spacing:1px}.hero-index{position:absolute;bottom:16px;right:20px;font-size:10px;letter-spacing:2px;}
+.page{min-height:0;flex:1;overflow:hidden}.page.active{display:flex;flex-direction:column}.page-scroll{height:auto;flex:1;min-height:0;padding:15px 19px 22px;overflow-y:auto;overscroll-behavior:contain}.section-title{font-family:var(--display);font-size:17px;letter-spacing:1.4px;font-weight:600;color:var(--text-dark);margin:16px 0 11px;display:flex;align-items:center;justify-content:space-between;gap:12px}.section-title:first-child{margin-top:3px}.section-title small{font-family:var(--font);font-size:9px;font-weight:500;letter-spacing:1.6px;color:var(--text-soft)}
+.card,.add-expense-card,.schedule-card,.expense-item,.luggage-item,.shopping-item{border:1px solid var(--border);box-shadow:var(--shadow);}.card{padding:14px 17px;margin-bottom:10px}.flight-row{padding:10px 0 13px;align-items:flex-end}.flight-row+.flight-row{padding-top:13px}.flight-city{font-family:var(--display);font-size:27px;font-weight:600;letter-spacing:0;margin-top:4px}.flight-badge{color:var(--lavender);font-size:10px;border-radius:2px}.flight-time{font-size:11px;font-weight:400}.flight-arrow{transform:none;padding-bottom:6px}.flight-info{font-size:9px;letter-spacing:.5px}.flight-line{background:var(--lavender);}.flight-line:after{border-radius:0;width:6px;height:6px;transform:rotate(45deg);top:-2.5px;background:var(--lavender)}.stay-dot{background:var(--lavender);border-radius:0;transform:rotate(45deg);width:8px;height:8px}.stay-item{padding:2px 0}.stay-name{font-family:var(--display);font-size:17px;font-weight:600}.stay-dates{color:var(--text-mid)}.stay-link,.naver-btn{border:1px solid var(--border);color:var(--lavender);background:var(--lavender-light);border-radius:var(--radius-sm)}
+.demo-note{font-size:11px;color:var(--text-soft);line-height:1.6;padding:0 0 9px;border-bottom:1px solid var(--border)}.overview-day{display:flex;align-items:center;gap:13px;border:0;border-bottom:1px solid var(--border);background:none;color:var(--text-dark);width:100%;text-align:left;padding:11px 0;cursor:pointer;font-family:var(--font)}.overview-day:last-child{border-bottom:0;padding-bottom:1px}.day-num{font-family:var(--display);font-size:23px;font-weight:500;min-width:35px;text-align:center;color:var(--lavender)}.day-text{min-width:0;flex:1}.day-text strong{display:block;font-family:var(--display);font-size:13px;font-weight:600;line-height:1.5}.day-text small{display:block;color:var(--text-soft);font-size:11px;line-height:1.6;margin-top:3px}.day-arrow{color:var(--lavender);font-size:20px;}
+.day-tabs{margin:3px 0 16px;gap:7px}.day-tab{border-radius:var(--radius-sm);padding:9px 6px;min-height:43px;color:var(--text-mid);font-weight:500;background:var(--card-bg);width:100%;text-align:center;line-height:1.2;display:flex;flex-direction:column;justify-content:center;align-items:center}.day-tab.active,.cur-btn.active,.add-btn,.luggage-check.checked{background:var(--lavender);color:var(--onaccent);box-shadow:none}.day-label-bar{font-family:var(--display);font-size:16px;font-weight:600;background:var(--lavender-light);color:var(--text-dark);border-radius:var(--radius-sm);padding:11px 12px}.schedule-item{gap:9px;margin-bottom:9px}.schedule-time-col{width:55px}.schedule-time{font-size:12px;font-weight:500}.schedule-place{font-family:var(--display);font-size:16px;font-weight:600;line-height:1.45}.schedule-card{margin:0;padding:13px 12px;min-width:0}.schedule-item>div:last-child{min-width:0}.schedule-dot{border-radius:0;transform:rotate(45deg);width:8px;height:8px}.transport-tag,.transport-tag.purple,.transport-tag.green{color:var(--text-mid);background:var(--lavender-light);border-radius:3px;font-size:11px;white-space:normal}.time-tag{font-size:12px}.naver-btn{font-size:11px;padding:5px 8px}.total-card{background:var(--lavender);color:var(--onaccent);border-radius:var(--radius);box-shadow:none}.total-amount{font-family:var(--display);font-weight:600;font-size:32px}.form-input,.currency-container,#exp-cat{border-radius:var(--radius-sm)!important;color:var(--text-dark);font-size:16px}.form-input::placeholder{color:var(--text-soft)}.form-input:focus{outline:2px solid var(--lavender);outline-offset:1px}.add-btn{border-radius:var(--radius-sm);min-height:44px}.rate-card{padding:12px 13px;border:1px solid var(--border);background:var(--card-bg);border-radius:var(--radius);margin-bottom:12px}.rate-card label{display:flex;justify-content:space-between;margin-bottom:8px;color:var(--text-dark);font-weight:600}.rate-card small{font-size:11px;color:var(--text-soft);font-weight:400}.rate-card input{margin-bottom:7px}.expense-delete{background:var(--lavender-light);color:var(--text-dark)}.luggage-name{min-width:0;overflow-wrap:anywhere}.qty-control{gap:4px;margin-right:0}.qty-btn{width:25px;height:30px}.luggage-check.checked .check-mark{color:var(--onaccent)}.drag-handle{touch-action:none}.shopping-thumb{width:42px;height:42px}.shopping-thumb-placeholder{width:42px;height:42px}.luggage-item,.shopping-item{gap:7px;padding:11px 9px}.bottom-nav{flex-shrink:0;position:relative;left:auto;bottom:auto;transform:none;width:100%;max-width:none;background:var(--card-bg);border-top:1px solid var(--border);padding:9px 8px calc(9px + env(safe-area-inset-bottom));backdrop-filter:none}.nav-item{color:var(--text-soft);gap:4px;min-height:44px;justify-content:center}.nav-icon{width:21px;height:21px}.nav-label{font-size:11px;letter-spacing:1px}.nav-item.active{color:var(--lavender)}.nav-item.active .nav-label{color:var(--lavender)}.nav-dot{height:3px;width:15px;border-radius:0;margin-top:1px}.nav-item.active .nav-dot{background:var(--lavender)}.empty-state{color:var(--text-soft)}#cat-chart-section{border-color:var(--border)!important}.lightbox-close{z-index:2}button:focus-visible,a:focus-visible{outline:2px solid var(--lavender);outline-offset:3px}
+@media(max-width:350px){.header-title{font-size:41px}.header{min-height:190px;padding:25px 16px 19px}.page-scroll{padding-left:12px;padding-right:12px}.flight-time{font-size:10px}.flight-info{font-size:8px}.day-tab{padding:8px 4px}.shopping-item{gap:4px}.qty-btn{width:22px}}
+:root{--outer:#e3dfd3;--cream:#f6f1e5;--warm-white:#f8f5ed;--card-bg:#fffdf7;--text-dark:#263e34;--text-mid:#53645a;--text-soft:#68766a;--lavender:#315a48;--lavender-light:#e8eee4;--lavender-mid:#8ca696;--baby-blue:#af8a45;--baby-blue-light:#f2e7ce;--baby-blue-mid:#d6b878;--border:#ded8c7;--onaccent:#fffdf7;--radius:5px;--radius-sm:4px;--shadow:0 3px 9px #493e2310;--shadow-sm:0 2px 8px #493e2310;} .header{background:#254638;color:#fff3d8;padding:34px 29px 26px}.header-label,.header-sub,.header-title,.hero-thai{color:#f9edcf}.header-label{color:#d7b875}.date-chip{color:#f8eac9;border:1px solid #d7b87580;background:#183c2c50}.hero-index{color:#e0c58c}.flight-ticket{position:relative;border-top:3px double #b79b63}.day-num{border-right:1px solid var(--border);padding-right:9px}.section-title{border-bottom:1px solid #d8cbb2;padding-bottom:7px}.section-title small{color:#78623b}.nav-item.active .nav-dot{height:3px;width:7px;transform:rotate(45deg)}
+.songwat-shops{margin-top:10px;border-top:1px solid var(--border)}.songwat-shop{padding:10px 0;border-bottom:1px solid var(--border)}.songwat-shop:last-child{border-bottom:0;padding-bottom:0}.songwat-shop-name{font-family:var(--display);font-size:14px;font-weight:600;color:var(--text-dark)}
+</style>
+</head>
+<body>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<div class="header"><svg class="hero-art" viewBox="0 0 430 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="weave" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M17 0 34 17 17 34 0 17Z M17 6 28 17 17 28 6 17Z" stroke="#d6b76d" stroke-width=".5" fill="none" opacity=".28"/></pattern></defs><rect x="280" y="0" width="150" height="220" fill="url(#weave)"/><g stroke="#d7b875" fill="none" stroke-width="1.15" opacity=".86"><path d="M335 26v25m-4-11h8m-12 13h16m-21 5h26m-33 8h40m-47 10h54m-59 7h64m-52 4v22h40V87m-52 22h64m-76 8h88m-98 8h108m-95 4v22h82v-22m-98 22h114m-122 8h130m-143 8h156M330 51l-6 10-13 15-8 7m39-32 6 10 13 15 8 7M280 118l-10 8m100-8 10 8M306 129v22m14-22v22m15-22v22m15-22v22m14-22v22M321 88l14-9 14 9m-14 0v21M290 173h90m-104 9h118"/><path d="M292 111V98l-11-11-11 11v15m11-26v-13m-17 40h34M381 110V98l11-11 11 11v15m-11-26v-13m-17 40h34"/></g><path d="M14 10h402v200H14z" fill="none" stroke="#d7b875" opacity=".55" stroke-width=".7"/><path d="M20 16h390v188H20z" fill="none" stroke="#d7b875" opacity=".3" stroke-width=".6"/></svg><div class="header-label">THAILAND</div><div class="header-title">Bangkok</div><div class="header-sub">曼谷之旅 · 六天五夜</div><div class="header-dates"><span class="date-chip">08 — 13 JAN 2027</span></div><div class="hero-thai" lang="th">สวัสดี</div><div class="hero-index">TH / 01</div></div>
+
+<!-- OVERVIEW PAGE -->
+<div class="page active" id="page-overview"><div class="page-scroll">
+<div class="section-title"><span>航班資訊</span><small>01 / FLIGHTS</small></div>
+<div class="card flight-ticket">
+  <div class="flight-row"><div class="flight-col left"><div class="flight-badge">去程</div><div class="flight-city">TPE</div><div class="flight-time">01/08 (五) · 21:20 · T1</div></div><div class="flight-arrow"><div class="flight-info">SL395</div><div class="flight-line"></div><div class="flight-info">泰國獅子航空</div></div><div class="flight-col right"><div class="flight-city">DMK</div><div class="flight-time">01/09 (六) · 00:15 · T1</div></div></div>
+  <div class="flight-row"><div class="flight-col left"><div class="flight-badge">回程</div><div class="flight-city">DMK</div><div class="flight-time">01/13 (三) · 03:00 · T1</div></div><div class="flight-arrow"><div class="flight-info">SL396</div><div class="flight-line"></div><div class="flight-info">泰國獅子航空</div></div><div class="flight-col right"><div class="flight-city">TPE</div><div class="flight-time">01/13 (三) · 07:50 · T1</div></div></div>
+</div>
+<div class="section-title"><span>住宿資訊</span><small>02 / ACCOMMODATION</small></div>
+<div class="card stay-card"><div class="stay-item"><div class="stay-dot"></div><div><div class="stay-dates">01/09 — 01/13 · 4 晚</div><div class="stay-name">Saan Hotel Sathorn</div><a class="stay-link" href="https://maps.app.goo.gl/DjB9JbGxsxiLog2F8" target="_blank" rel="noopener noreferrer">Google Maps</a></div></div></div>
+<div class="section-title"><span>行程總覽</span><small>03 / ITINERARY</small></div>
+<div class="card day-overview"><div id="overview-days"></div></div>
+</div></div>
+<!-- ITINERARY PAGE -->
+<div class="page" id="page-itinerary">
+  <div class="page-scroll">
+    <div class="day-tabs" id="day-tabs" style="--tab-count:6;">
+      <button class="day-tab active" onclick="switchDay(0,this)">Day 1<br><span style="font-size:10px;opacity:0.7;">01/08</span></button>
+      <button class="day-tab" onclick="switchDay(1,this)">Day 2<br><span style="font-size:10px;opacity:0.7;">01/09</span></button>
+      <button class="day-tab" onclick="switchDay(2,this)">Day 3<br><span style="font-size:10px;opacity:0.7;">01/10</span></button>
+      <button class="day-tab" onclick="switchDay(3,this)">Day 4<br><span style="font-size:10px;opacity:0.7;">01/11</span></button>
+      <button class="day-tab" onclick="switchDay(4,this)">Day 5<br><span style="font-size:10px;opacity:0.7;">01/12</span></button>
+      <button class="day-tab" onclick="switchDay(5,this)">Day 6<br><span style="font-size:10px;opacity:0.7;">01/13</span></button>
+    </div>
+    <div id="itinerary-content"></div>
+  </div>
+</div>
+
+<!-- ACCOUNTING PAGE -->
+<div class="page" id="page-account">
+  <div class="page-scroll">
+    <div class="total-card">
+      <div style="font-size:12px;opacity:0.85;margin-bottom:4px;">總支出</div>
+      <div class="total-amount" id="total-display">THB 0</div>
+      <div style="font-size:12px;opacity:0.8;margin-top:4px;" id="total-sub">TWD 0 · 共 0 筆</div>
+    </div>
+
+    <div class="rate-card"><label for="exchange-rate">實際換匯匯率 <small id="rate-display">1 THB = 1.0389 TWD</small></label><input class="form-input" type="number" id="exchange-rate" min="0.0001" step="any" value="1.0389" placeholder="輸入實際成交匯率" onchange="saveRate()"><small id="rate-note">預設參考：台銀現鈔賣出（2026/12/15），可依實際成交匯率修改。</small></div>
+<!-- 分類統計圖 -->
+    <div id="cat-chart-section" style="display:none;background:var(--card-bg);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin-bottom:12px;border:1px solid rgba(184,169,217,0.15);">
+      <div style="font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text-soft);margin-bottom:14px;">分類統計</div>
+      <div style="display:flex;align-items:center;gap:16px;">
+        <canvas id="pie-canvas" width="110" height="110" style="flex-shrink:0;"></canvas>
+        <div id="cat-legend" style="flex:1;display:flex;flex-direction:column;gap:7px;"></div>
+      </div>
+    </div>
+
+    <div class="add-expense-card">
+      <div class="section-title" style="margin-top:0;">新增支出</div>
+      <input class="form-input" id="exp-name" placeholder="項目名稱 (例：泰式奶茶)" />
+      <div style="display:flex;gap:10px;margin-bottom:12px;">
+        <input class="form-input" id="exp-amount" type="number" placeholder="金額" style="flex:1.5;margin-bottom:0" />
+        <div class="currency-container" style="flex:1">
+          <button id="cur-thb" onclick="setCurrency('THB')" class="cur-btn active">THB</button>
+          <button id="cur-twd" onclick="setCurrency('TWD')" class="cur-btn">TWD</button>
+        </div>
+      </div>
+      <select id="exp-cat" style="width:100%;border:1.5px solid var(--border);border-radius:12px;padding:10px;background:var(--warm-white);font-family:var(--font);margin-bottom:0;">
+        <option>飲食</option><option>交通</option><option>購物</option><option>住宿</option><option>機票</option><option>按摩</option><option>玩樂</option><option>雜項</option>
+      </select>
+      <button class="add-btn" onclick="addExpense()">新增紀錄</button>
+    </div>
+    <div id="expense-list"></div>
+  </div>
+</div>
+
+<!-- LUGGAGE PAGE -->
+<div class="page" id="page-luggage">
+  <div class="page-scroll">
+    <div class="day-tabs" style="--tab-count:3;">
+      <button class="day-tab active" onclick="switchLuggage('backpack',this)">隨身行李</button>
+      <button class="day-tab" onclick="switchLuggage('cabin',this)">手提行李</button>
+      <button class="day-tab" onclick="switchLuggage('shopping',this)">購買清單</button>
+    </div>
+
+    <div id="normal-add-row" style="margin-bottom:14px;">
+      <input class="form-input" id="luggage-input" placeholder="品項名稱" style="margin-bottom:8px;" />
+      <input class="form-input" id="luggage-note" placeholder="備註說明" style="margin-bottom:0;" />
+      <button class="add-btn" onclick="addLuggageItem()">新增</button>
+    </div>
+
+    <div id="shopping-add-row" style="display:none;">
+      <div id="photo-preview-area" style="margin-bottom:10px;display:none;">
+        <div class="photo-preview-wrap">
+          <img id="photo-preview-img" src="" alt="預覽">
+          <button class="remove-photo" onclick="clearPhoto()">✕</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:8px;align-items:center;">
+        <input class="form-input" id="shopping-input" placeholder="品項名稱" style="margin-bottom:0;flex:1;" />
+        <input type="file" id="photo-file-input" accept="image/*" style="display:none" onchange="handlePhotoSelect(event)" />
+        <label for="photo-file-input" class="photo-upload-btn" title="上傳照片">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--lavender)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+        </label>
+      </div>
+      <input class="form-input" id="shopping-note" placeholder="備註說明" style="margin-bottom:0;" />
+      <button class="add-btn" onclick="addShoppingItem()">新增</button>
+    </div>
+
+    <div id="luggage-list"></div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="switchPage('overview',this)"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg><span class="nav-label">總覽</span><div class="nav-dot"></div></button>
+  <button class="nav-item" onclick="switchPage('itinerary',this)"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v18M6 5h12l-3 4 3 4H6"/><circle cx="6" cy="3" r="1"/></svg><span class="nav-label">行程</span><div class="nav-dot"></div></button>
+  <button class="nav-item" onclick="switchPage('account',this)"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18m-5 6h3"/></svg><span class="nav-label">記帳</span><div class="nav-dot"></div></button>
+  <button class="nav-item" onclick="switchPage('luggage',this)"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="14" rx="2"/><path d="M9 7V4h6v3M9 11v6m6-6v6"/></svg><span class="nav-label">準備</span><div class="nav-dot"></div></button>
+</nav>
+
+<script>
+// ============================================================
+// 行程資料
+// ============================================================
+var itineraryData = [
+  {
+    "dayLabel": "Day 1 · 01/08 (五) · 快樂出遊",
+    "overviewNote": "人生如果遇到低谷，那就去趟曼谷。",
+    "items": [
+      {
+        "time": "21:20",
+        "place": "TPE → DMK",
+        "transport": [
+          {
+            "type": "purple",
+            "label": "泰國獅子航空 SL395"
+          }
+        ],
+        "timeNote": "TPE T1 起飛；翌日 00:15 抵達 DMK T1"
+      }
+    ]
+  },
+  {
+    "dayLabel": "Day 2 · 01/09 (六) · 暹羅漫遊",
+    "overviewNote": "Dusit Central Park · 暹羅商圈 · 飆速求生",
+    "items": [
+      {
+        "time": "00:15",
+        "place": "抵達廊曼機場",
+        "transport": [
+          {
+            "type": "purple",
+            "label": "泰國獅子航空 SL395"
+          }
+        ],
+        "timeNote": "DMK T1 落地"
+      },
+      {
+        "time": "01:00",
+        "place": "Saan Hotel Sathorn",
+        "transport": [
+          {
+            "type": "purple",
+            "label": "KKDAY包車"
+          }
+        ],
+        "timeNote": "提前預訂 · 放硬幣在床頭",
+        "url": "https://maps.app.goo.gl/5uruYu7UfW2nnucQ9?g_st=ic"
+      },
+      {
+        "time": "11:00",
+        "place": "kasnäsbkk",
+        "transport": [
+          {
+            "type": "blue",
+            "label": "MRT Lumphini"
+          }
+        ],
+        "timeNote": "早午餐",
+        "url": "https://maps.app.goo.gl/MTbhDev1LUZbJTYe8"
+      },
+      {
+        "time": "14:00",
+        "place": "Dusit Central Park",
+        "transport": [
+          {
+            "type": "blue",
+            "label": "走路"
+          }
+        ],
+        "timeNote": "百貨公司 · 空中景色",
+        "url": "https://maps.app.goo.gl/kD4n6NaaEsPSKt4D8"
+      },
+      {
+        "time": "15:30",
+        "place": "暹羅廣場",
+        "transport": [
+          {
+            "type": "blue",
+            "label": "BTS Siam"
+          }
+        ],
+        "timeNote": "要吃 Gelato Blendies",
+        "url": "https://maps.app.goo.gl/znw27GeisbczvHXe9?g_st=ic"
+      },
+      {
+        "time": "17:30",
+        "place": "Everyday and Friends",
+        "transport": [
+          {
+            "type": "blue",
+            "label": "走路"
+          }
+        ],
+        "timeNote": "選品店 · 咖啡廳",
+        "url": "https://maps.app.goo.gl/66U347qSkYLJZtej6?g_st=ic"
+      },
+      {
+        "time": "18:30",
+        "place": "Pad Thai Mae Thong Bai",
+        "timeNote": "打拋蟹肉飯 · 蟹肉料理",
+        "url": "https://maps.app.goo.gl/XSokffcrsCm1W9Wv9?g_st=ic"
+      },
+      {
+        "time": "20:00",
+        "place": "Siam Area",
+        "url": "https://maps.app.goo.gl/JLwrLWhNFfTpFEv57?g_st=ic",
+        "timeNote": "若還有時間可晃晃"
+      },
+      {
+        "time": "20:30",
+        "place": "Topkart",
+        "transport": [
+          {
+            "type": "purple",
+            "label": "Grab"
+          }
+        ],
+        "timeNote": "要先預訂 · $681/人",
+        "url": "https://maps.app.goo.gl/rSyMtX5nKL2CpG527"
+      },
+      {
+        "time": "23:00",
+        "place": "QUICKIE",
+        "transport": [
+          {
+            "type": "blue",
+            "label": "外送"
+          }
+        ],
+        "timeNote": "宵夜",
+        "url": "https://www.instagram.com/share/BAhWOcF3YL"
+      }
+    ]
+  },
+  {
+    "dayLabel": "Day 3 · 01/10 (日) · 市集散策",
+    "overviewNote": "Ari 街區 · 洽圖洽市集 · 喬德夜市",
+    "items": [
+      {
+        "time": "10:30",
+        "place": "Thong Smith",
+        "transport": [
+          {
+            "type": "blue",
+            "label": "BTS Ari"
+          }
+        ],
+        "timeNote": "泰國船麵",
+        "url": "https://maps.app.goo.gl/jAcUhZ9KTiKX2DKd7"
+      },
+      {
+        "time": "12:00",
+        "place": "GUMP' s",
+        "transport": [
+          {
+            "type": "blue",
+            "label": "走路"
+          }
+        ],
+        "timeNote": "逛街",
+        "url": "https://maps.app.goo.gl/wGQHhJTZGqNxQigWA"
+      },
+      {
+        "time": "12:30",
+        "place": "MATCHA PEOPLE",
+        "url": "https://maps.app.goo.gl/N2hxMfche9oz3wkU6"
+      },
+      {
+        "time": "13:00",
+        "place": "NANA Coffee",
+        "timeNote": "髒髒",
+        "url": "https://maps.app.goo.gl/PqC6DgWjZByzRwsS9"
+      },
+      {
+        "time": "13:30",
+        "place": "MADBACON",
+        "timeNote": "文創",
+        "url": "https://maps.app.goo.gl/eYucidggBLYJJWeh6"
+      },
+      {
+        "time": "14:00",
+        "place": "洽圖洽市集",
+        "transport": [
+          {
+            "type": "blue",
+            "label": "BTS Saphan Khwai"
+          }
+        ]
+      },
+      {
+        "time": "16:00",
+        "place": "Jerd Coffee Roaster",
+        "transport": [
+          {
+            "type": "blue",
+            "label": "走路"
+          }
+        ],
+        "timeNote": "椰子咖啡",
+        "url": "https://maps.app.goo.gl/R52NiV4U8tLJmZRP7"
+      },
+      {
+        "time": "17:00",
+        "place": "Hutthaburi Thai Massage",
+        "transport": [
+          {
+            "type": "blue",
+            "label": "MRT Sutthisan"
+          }
+        ],
+        "url": "https://maps.app.goo.gl/q49HBSAuhn1ZnLSC7"
+      },
+      {
+        "time": "19:00",
+        "place": "喬德夜市",
+        "transport": [
+          {
+            "type": "blue",
+            "label": "MRT Thailand Cultural Centre"
+          }
+        ],
+        "timeNote": "烤丸子 · 麵包夾椰子冰淇淋",
+        "url": "https://maps.app.goo.gl/6mC7i6KXV3hWbuTbA"
+      }
+    ]
+  },
+  {
+    "dayLabel": "Day 4 · 01/11 (一) · 泰韻巡城",
+    "overviewNote": "泰服 · 寺廟 · 老城區",
+    "items": [
+      {
+        "time": "10:00",
+        "place": "SANGARUN 泰服",
+        "transport": [
+          {
+            "type": "purple",
+            "label": "Grab"
+          }
+        ],
+        "timeNote": "已預約",
+        "url": "https://maps.app.goo.gl/b8vMGdTM5a88fybU9"
+      },
+      {
+        "time": "10:30",
+        "place": "鄭王廟",
+        "transport": [
+          {
+            "type": "blue",
+            "label": "走路"
+          }
+        ],
+        "timeNote": "拍照",
+        "url": "https://maps.app.goo.gl/G8x6RZJ7Yo1iMdkDA"
+      },
+      {
+        "time": "11:30",
+        "place": "MaeThum Padthai",
+        "transport": [
+          {
+            "type": "purple",
+            "label": "Grab"
+          }
+        ],
+        "timeNote": "脆麵泰式炒河粉 · 鮮蝦炒河粉 · 蚵仔煎",
+        "url": "https://maps.app.goo.gl/Vu5sfeCKPfeMX6698?g_st=ic"
+      },
+      {
+        "time": "13:00",
+        "place": "Mont NomSod",
+        "transport": [
+          {
+            "type": "blue",
+            "label": "走路"
+          }
+        ],
+        "timeNote": "烤土司：巧克力、卡士達、香蘭葉",
+        "url": "https://maps.app.goo.gl/o7e2KNVehYa73VdD6?g_st=ic"
+      },
+      {
+        "time": "14:00",
+        "place": "Baan Trok Tua Ngork",
+        "transport": [
+          {
+            "type": "blue",
+            "label": "MRT Wat Mangkon"
+          }
+        ],
+        "timeNote": "髒髒",
+        "url": "https://maps.app.goo.gl/fWYXK5uHgwsFWUAC8"
+      },
+      {
+        "time": "15:00",
+        "place": "Song Wat晃晃",
+        "transport": [
+          {
+            "type": "blue",
+            "label": "走路"
+          }
+        ],
+        "shops": [
+          {
+            "name": "Antidotes",
+            "note": "泰國香氛、香水與身體保養",
+            "url": "https://www.google.com/maps/search/?api=1&query=Antidotes%201362%20Song%20Wat%20Rd%20Bangkok%20Thailand"
+          },
+          {
+            "name": "TUDI EYEWEAR",
+            "note": "眼鏡、太陽眼鏡",
+            "url": "https://www.google.com/maps/search/?api=1&query=TUDI%20EYEWEAR%20981/1%20Song%20Wat%20Rd%20Bangkok%20Thailand"
+          },
+          {
+            "name": "Pista&",
+            "note": "開心果冰淇淋、飲品",
+            "url": "https://www.google.com/maps/search/?api=1&query=Pista%26%20981/9%20Song%20Wat%20Rd%20Bangkok%20Thailand"
+          },
+          {
+            "name": "FRAYN",
+            "note": "香水、居家香氛",
+            "url": "https://www.google.com/maps/search/?api=1&query=FRAYN%201290%20Song%20Wat%20Rd%20Bangkok%20Thailand"
+          },
+          {
+            "name": "I Found Something Good",
+            "note": "文創、文具、生活選物",
+            "url": "https://www.google.com/maps/search/?api=1&query=I%20Found%20Something%20Good%20325%20Yaowaphanit%20Rd%20Bangkok%20Thailand"
+          },
+          {
+            "name": "MTCH",
+            "note": "抹茶",
+            "url": "https://www.google.com/maps/search/?api=1&query=MTCH%201226%20Song%20Wat%20Rd%20Bangkok%20Thailand"
+          },
+          {
+            "name": "Copenn",
+            "note": "香水、居家香氛",
+            "url": "https://www.google.com/maps/search/?api=1&query=Copenn%201452%20Song%20Wat%20Rd%20Bangkok%20Thailand"
+          },
+          {
+            "name": "Wanjai House",
+            "note": "芒果糯米飯、泰式甜點",
+            "url": "https://www.google.com/maps/search/?api=1&query=Wanjai%20House%201190%20Song%20Wat%20Rd%20Bangkok%20Thailand"
+          }
+        ]
+      },
+      {
+        "time": "17:30",
+        "place": "AURASOL Thai Massage",
+        "transport": [
+          {
+            "type": "blue",
+            "label": "BTS Chong Nonsi"
+          }
+        ],
+        "url": "https://maps.app.goo.gl/dxrU9L3hBcywRt1D7"
+      },
+      {
+        "time": "19:30",
+        "place": "Lon Lon Local Diner",
+        "transport": [
+          {
+            "type": "blue",
+            "label": "走路"
+          }
+        ],
+        "timeNote": "已訂位",
+        "url": "https://maps.app.goo.gl/qNGATDQM4e9NykSh6"
+      },
+      {
+        "time": "23:00",
+        "place": "Choongman",
+        "transport": [
+          {
+            "type": "blue",
+            "label": "外送"
+          }
+        ],
+        "timeNote": "宵夜",
+        "url": "https://www.instagram.com/share/_3hWQ0vFy"
+      }
+    ]
+  },
+  {
+    "dayLabel": "Day 5 · 01/12 (二) · 掃貨舒壓",
+    "overviewNote": "Terminal 21 · Big C · Thonglor · 四面佛",
+    "items": [
+      {
+        "time": "11:30",
+        "place": "Terminal 21",
+        "transport": [
+          {
+            "type": "blue",
+            "label": "MRT Sukhumvit"
+          }
+        ],
+        "timeNote": "午餐－美食街 · 要喝 KHIRI Thai Tea",
+        "url": "https://maps.app.goo.gl/WU8Wa2kPdXEEY6iy7"
+      },
+      {
+        "time": "13:30",
+        "place": "LOVE U SO MATCHA",
+        "transport": [
+          {
+            "type": "blue",
+            "label": "走路"
+          }
+        ],
+        "url": "https://maps.app.goo.gl/3b46bWgpBJdVWggM9"
+      },
+      {
+        "time": "14:30",
+        "place": "Big C",
+        "url": "https://maps.app.goo.gl/h88HoLCofN2dF46G7",
+        "transport": [
+          {
+            "type": "blue",
+            "label": "BTS Thong Lo"
+          }
+        ]
+      },
+      {
+        "time": "15:30",
+        "place": "UNUSUAL & FRIENDS",
+        "timeNote": "選物店",
+        "url": "https://maps.app.goo.gl/zfFEPGJkrmxUJd7r8"
+      },
+      {
+        "time": "16:00",
+        "place": "All Kinds",
+        "url": "https://maps.app.goo.gl/1Tv1YMhTcFXn5Z4M9",
+        "timeNote": "選物店"
+      },
+      {
+        "time": "16:30",
+        "place": "LOCAL BOYS COFFEE CO. THONGLOR",
+        "timeNote": "髒髒 · 17:30 打烊",
+        "url": "https://maps.app.goo.gl/yJKoV38wLpjT3jpe7"
+      },
+      {
+        "time": "17:30",
+        "place": "四面佛",
+        "transport": [
+          {
+            "type": "blue",
+            "label": "BTS Chit Lom"
+          }
+        ],
+        "url": "https://maps.app.goo.gl/yB8DaZXC29BjLoyh9"
+      },
+      {
+        "time": "19:30",
+        "place": "Ananthai Massage & Spa",
+        "url": "https://maps.app.goo.gl/bC5zKZEjSUWn3LdKA",
+        "transport": [
+          {
+            "type": "blue",
+            "label": "BTS Charoen Nakhon"
+          }
+        ],
+        "timeNote": "按完拿行李"
+      },
+      {
+        "time": "21:30",
+        "place": "7-11",
+        "timeNote": "吃點東西墊肚子"
+      }
+    ]
+  },
+  {
+    "dayLabel": "Day 6 · 01/13 (三) · 面對現實",
+    "overviewNote": "就算心中萬般不甘，還是得要回台灣。",
+    "items": [
+      {
+        "time": "03:00",
+        "place": "DMK → TPE",
+        "transport": [
+          {
+            "type": "purple",
+            "label": "泰國獅子航空 SL396"
+          }
+        ],
+        "timeNote": "DMK T1 起飛"
+      },
+      {
+        "time": "07:50",
+        "place": "抵達桃園機場",
+        "timeNote": "TPE T1 落地"
+      }
+    ]
+  }
+];
+
+function renderItinerary(dayIdx) {
+  var data = itineraryData[dayIdx];
+  var container = document.getElementById('itinerary-content');
+  var html = '<div class="day-label-bar">'+data.dayLabel+'</div>';
+  data.items.forEach(function(item,i){
+    var tHtml='';
+    if(item.transport) item.transport.forEach(function(t){
+      var cls=t.type==='purple'?'purple':t.type==='green'?'green':'';
+      tHtml+='<span class="transport-tag '+cls+'">'+esc(t.label)+'</span>';
+    });
+    var instagramNameLink=(item.place==='QUICKIE'||item.place==='Choongman')&&item.url&&item.url.includes('instagram.com/');
+    var placeHtml=instagramNameLink?'<a href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">'+esc(item.place)+'</a>':esc(item.place);
+    var nHtml=(!instagramNameLink&&item.url&&item.url.trim()!=='')?'<a class="naver-btn" href="'+item.url+'" target="_blank" rel="noopener noreferrer">'+(item.url.includes("instagram.com/")?"Instagram":"Google Maps")+'</a>':'';
+    html+='<div class="schedule-item">'
+      +'<div class="schedule-time-col"><div class="schedule-time">'+item.time+'</div></div>'
+      +'<div class="schedule-line-col"><div class="schedule-dot '+(i%2===0?'':'blue')+'"></div>'
+      +(i<data.items.length-1?'<div class="schedule-connector"></div>':'')+'</div>'
+      +'<div style="flex:1"><div class="schedule-card">'
+      +'<div class="schedule-place">'+placeHtml+'</div>'
+      +'<div>'+tHtml+'</div>'
+      +(item.timeNote?'<div class="time-tag">'+esc(item.timeNote)+'</div>':'')
+      +nHtml+(item.shops?'<div class="songwat-shops">'+item.shops.map(function(shop){return '<div class="songwat-shop"><div class="songwat-shop-name">'+esc(shop.name)+'</div><div class="time-tag">'+esc(shop.note)+'</div><a class="naver-btn" href="'+esc(shop.url)+'" target="_blank" rel="noopener noreferrer">Google Maps</a></div>';}).join('')+'</div>':'')+'</div></div></div>';
+  });
+  container.innerHTML=html;
+}
+function switchDay(idx,btn){
+  document.querySelectorAll('#day-tabs .day-tab').forEach(function(t){t.classList.remove('active');});
+  btn.classList.add('active');
+  renderItinerary(idx);
+}
+function renderOverview(){
+ document.getElementById('overview-days').innerHTML=itineraryData.map(function(d,i){return '<button class="overview-day" onclick="openDay('+i+')"><span class="day-num">'+String(i+1).padStart(2,'0')+'</span><span class="day-text"><strong>'+d.dayLabel.split(' · ').slice(1).join(' · ')+'</strong><small>'+(d.overviewNote || d.items.map(function(x){return x.place;}).join(' / '))+'</small></span><span class="day-arrow">›</span></button>';}).join('');
+}
+function openDay(i){switchPage('itinerary',document.querySelectorAll('.nav-item')[1]);switchDay(i,document.querySelectorAll('#day-tabs .day-tab')[i]);}
+renderOverview(); renderItinerary(0);
+
+function switchPage(name,btn){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+  document.getElementById('page-'+name).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(function(n){n.classList.remove('active');});
+  btn.classList.add('active');
+  document.getElementById('page-'+name).querySelector('.page-scroll').scrollTop=0;
+}
+
+// ============================================================
+// 記帳
+// ============================================================
+var expenses=JSON.parse(localStorage.getItem('bangkok_2027_expenses')||'[]');
+var selectedCurrency='THB';
+var rateInput=document.getElementById('exchange-rate');
+var defaultRate=1.0389;
+var storedRate=Number(localStorage.getItem('bangkok_2027_rate'));
+var hasCustomRate=Number.isFinite(storedRate)&&storedRate>0;
+rateInput.value=hasCustomRate?storedRate:defaultRate;
+function saveRate(){
+  var value=Number(rateInput.value);
+  if(!Number.isFinite(value)||value<=0){rateInput.value=hasCustomRate?storedRate:defaultRate;updateTotal();return;}
+  storedRate=value;hasCustomRate=true;
+  localStorage.setItem('bangkok_2027_rate',String(value));updateTotal();
+}
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+
+// 防抖鎖：所有新增操作共用，600ms 內只能觸發一次
+var _addLock=false;
+function _lock(){
+  if(_addLock)return false;
+  _addLock=true;
+  setTimeout(function(){_addLock=false;},600);
+  return true;
+}
+
+function setCurrency(cur){
+  selectedCurrency=cur;
+  document.getElementById('cur-thb').classList.toggle('active',cur==='THB');
+  document.getElementById('cur-twd').classList.toggle('active',cur==='TWD');
+}
+function addExpense(){
+  if(!_lock()) return;
+  var name=document.getElementById('exp-name').value.trim();
+  var amount=parseFloat(document.getElementById('exp-amount').value);
+  if(!name||!Number.isFinite(amount)||amount<=0)return;
+  expenses.push({name:name,amount:amount,currency:selectedCurrency,cat:document.getElementById('exp-cat').value,id:Date.now()});
+  localStorage.setItem('bangkok_2027_expenses',JSON.stringify(expenses));
+  document.getElementById('exp-name').value='';
+  document.getElementById('exp-amount').value='';
+  renderExpenses();
+}
+function deleteExpense(id){
+  expenses=expenses.filter(function(e){return e.id!==id;});
+  localStorage.setItem('bangkok_2027_expenses',JSON.stringify(expenses));
+  renderExpenses();
+}
+function renderExpenses(){
+  var list=document.getElementById('expense-list');
+  if(!expenses.length){list.innerHTML='<div class="empty-state">尚無支出紀錄</div>';updateTotal();return;}
+  list.innerHTML=expenses.map(function(e){
+    var disp=e.currency==='THB'?'THB '+e.amount.toLocaleString():'TWD '+e.amount.toLocaleString();
+    return '<div class="expense-item">'
+      +'<div style="flex:1"><div style="font-weight:700">'+esc(e.name)+'</div>'
+      +'<span style="font-size:10px;color:var(--lavender);background:var(--lavender-light);padding:2px 6px;border-radius:4px">'+e.cat+'</span></div>'
+      +'<div style="text-align:right;font-weight:800;margin-right:10px;">'+disp+'</div>'
+      +'<button class="expense-delete" onclick="deleteExpense('+e.id+')">✕</button></div>';
+  }).join('');
+  updateTotal();
+}
+function updateTotal(){
+ var thb=0,twd=0,rate=Number(rateInput.value);
+ expenses.forEach(function(e){if(e.currency==='THB')thb+=e.amount;else twd+=e.amount;});
+ var valid=Number.isFinite(rate)&&rate>0;
+ document.getElementById('rate-display').textContent='1 THB = '+(valid?String(rate):String(defaultRate))+' TWD';
+ document.getElementById('rate-note').textContent=hasCustomRate?'依自行設定的成交匯率換算，修改後自動儲存。':'預設參考：台銀現鈔賣出（2026/12/15），可依實際成交匯率修改。';
+ document.getElementById('total-display').textContent='THB '+Math.round(thb+(valid?twd/rate:0)).toLocaleString();
+ document.getElementById('total-sub').textContent='TWD '+Math.round(twd+(valid?thb*rate:0)).toLocaleString()+' · 共 '+expenses.length+' 筆'+(valid?'（換算）':'（分幣別）');
+ if(valid)renderCatChart(rate);else document.getElementById('cat-chart-section').style.display='none';
+}
+
+function renderCatChart(rate){
+  var section=document.getElementById('cat-chart-section');
+  if(!expenses.length){section.style.display='none';return;}
+  section.style.display='block';
+
+  // 計算各分類 TWD 總和
+  var catMap={};
+  expenses.forEach(function(e){
+    var twd=e.currency==='TWD'?e.amount:e.amount*rate;
+    catMap[e.cat]=(catMap[e.cat]||0)+twd;
+  });
+
+  var cats=Object.keys(catMap);
+  var total=cats.reduce(function(s,c){return s+catMap[c];},0);
+
+  // 色盤（與主題一致的漸層色系）
+  var palette=["#315a48", "#af8a45", "#8ba28e", "#9d6749", "#d6b878", "#688878", "#4d7460", "#ba9d68", "#c7d0ba"];
+
+  // 畫圓餅圖
+  var canvas=document.getElementById('pie-canvas');
+  var ctx=canvas.getContext('2d');
+  var cx=55,cy=55,r=48;
+  ctx.clearRect(0,0,110,110);
+  var startAngle=-Math.PI/2;
+  cats.forEach(function(cat,i){
+    var slice=(catMap[cat]/total)*Math.PI*2;
+    ctx.beginPath();
+    ctx.moveTo(cx,cy);
+    ctx.arc(cx,cy,r,startAngle,startAngle+slice);
+    ctx.closePath();
+    ctx.fillStyle=palette[i%palette.length];
+    ctx.fill();
+    // 細白分隔線
+    ctx.strokeStyle=getComputedStyle(document.body).getPropertyValue('--card-bg').trim();
+    ctx.lineWidth=1.5;
+    ctx.stroke();
+    startAngle+=slice;
+  });
+  // 中心白圓（甜甜圈效果）
+  ctx.beginPath();
+  ctx.arc(cx,cy,28,0,Math.PI*2);
+  ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--card-bg').trim();
+  ctx.fill();
+
+  // 圖例
+  var legend=document.getElementById('cat-legend');
+  legend.innerHTML=cats.map(function(cat,i){
+    var twd=Math.round(catMap[cat]);
+    var pct=Math.round((catMap[cat]/total)*100);
+    return '<div style="display:flex;align-items:center;gap:7px;">'
+      +'<div style="width:10px;height:10px;border-radius:3px;background:'+palette[i%palette.length]+';flex-shrink:0;"></div>'
+      +'<div style="flex:1;font-size:12px;font-weight:600;color:var(--text-dark);">'+cat+'</div>'
+      +'<div style="text-align:right;">'
+      +'<div style="font-size:11px;font-weight:700;color:var(--text-dark);">'+pct+'%</div>'
+      +'<div style="font-size:10px;color:var(--text-soft);">TWD '+twd.toLocaleString()+'</div>'
+      +'</div>'
+      +'</div>';
+  }).join('');
+}
+renderExpenses();
+
+// ============================================================
+// 準備清單
+// ============================================================
+var luggageData=JSON.parse(localStorage.getItem('bangkok_2027_luggage'))||{backpack:[],cabin:[],shopping:[]};
+if(!luggageData.backpack)luggageData.backpack=[];
+if(!luggageData.cabin)luggageData.cabin=[];
+if(!luggageData.shopping)luggageData.shopping=[];
+var currentLuggageCat='backpack';
+var pendingPhotoDataUrl=null;
+
+function switchLuggage(cat,btn){
+  currentLuggageCat=cat;
+  document.querySelectorAll('#page-luggage .day-tab').forEach(function(t){t.classList.remove('active');});
+  btn.classList.add('active');
+  if(!luggageData[cat]) luggageData[cat]=[];
+  var isShop=cat==='shopping';
+  document.getElementById('normal-add-row').style.display=isShop?'none':'block';
+  document.getElementById('shopping-add-row').style.display=isShop?'block':'none';
+  if(!isShop)clearPhoto();
+  renderLuggage();
+}
+
+function handlePhotoSelect(evt){
+  var file=evt.target.files[0];
+  if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(e){
+    pendingPhotoDataUrl=e.target.result;
+    document.getElementById('photo-preview-img').src=pendingPhotoDataUrl;
+    document.getElementById('photo-preview-area').style.display='block';
+  };
+  reader.readAsDataURL(file);
+  evt.target.value='';
+}
+function clearPhoto(){
+  pendingPhotoDataUrl=null;
+  document.getElementById('photo-preview-img').src='';
+  document.getElementById('photo-preview-area').style.display='none';
+}
+
+function addShoppingItem(){
+  if(!_lock()) return;
+  var val=document.getElementById('shopping-input').value.trim();
+  if(!val&&!pendingPhotoDataUrl)return;
+  var note=document.getElementById('shopping-note').value.trim();
+  luggageData.shopping.push({name:val||'（未命名）',done:false,qty:1,photo:pendingPhotoDataUrl||null,note:note||''});
+  localStorage.setItem('bangkok_2027_luggage',JSON.stringify(luggageData));
+  document.getElementById('shopping-input').value='';
+  document.getElementById('shopping-note').value='';
+  clearPhoto();
+  renderLuggage();
+}
+
+function addLuggageItem(){
+  if(!_lock()) return;
+  var val=document.getElementById('luggage-input').value.trim();
+  if(!val)return;
+  var note=document.getElementById('luggage-note').value.trim();
+  luggageData[currentLuggageCat].push({name:val,done:false,qty:1,note:note||''});
+  localStorage.setItem('bangkok_2027_luggage',JSON.stringify(luggageData));
+  document.getElementById('luggage-input').value='';
+  document.getElementById('luggage-note').value='';
+  renderLuggage();
+}
+
+function toggleLuggage(i){
+  luggageData[currentLuggageCat][i].done=!luggageData[currentLuggageCat][i].done;
+  localStorage.setItem('bangkok_2027_luggage',JSON.stringify(luggageData));
+  renderLuggage();
+}
+function changeQty(i,delta){
+  var item=luggageData[currentLuggageCat][i];
+  if(!item.qty)item.qty=1;
+  item.qty=Math.max(1,item.qty+delta);
+  localStorage.setItem('bangkok_2027_luggage',JSON.stringify(luggageData));
+  renderLuggage();
+}
+function deleteLuggage(i){
+  luggageData[currentLuggageCat].splice(i,1);
+  localStorage.setItem('bangkok_2027_luggage',JSON.stringify(luggageData));
+  renderLuggage();
+}
+
+// ── 把手 SVG ──
+var HANDLE_SVG='<div class="drag-handle"><span></span><span></span><span></span></div>';
+
+function renderLuggage(){
+  var items=luggageData[currentLuggageCat];
+  var list=document.getElementById('luggage-list');
+  if(!items.length){list.innerHTML='<div class="empty-state">清單是空的</div>';return;}
+
+  if(currentLuggageCat==='shopping'){
+    list.innerHTML=items.map(function(item,i){
+      var thumbHtml=item.photo
+        ?'<img class="shopping-thumb" src="'+item.photo+'" alt="'+esc(item.name)+'" onclick="openLightbox(\''+encodeURIComponent(item.photo)+'\')" />'
+        :'<div class="shopping-thumb-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="var(--lavender-mid)" stroke-width="1.5"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>';
+      return '<div class="shopping-item" draggable="true" data-idx="'+i+'">'
+        +HANDLE_SVG
+        +'<div class="luggage-check '+(item.done?'checked':'')+'" onclick="toggleLuggage('+i+')"><span class="check-mark">✓</span></div>'
+        +thumbHtml
+        +'<div class="luggage-name '+(item.done?'done':'')+'" style="flex:1">'+esc(item.name)
+        +(item.note?'<div style="font-size:13px;color:var(--text-soft);font-weight:400;margin-top:2px;">'+esc(item.note)+'</div>':'')
+        +'</div>'
+        +'<div class="qty-control">'
+        +'<button class="qty-btn" onclick="changeQty('+i+',-1)">-</button>'
+        +'<span class="qty-num">'+(item.qty||1)+'</span>'
+        +'<button class="qty-btn" onclick="changeQty('+i+',1)">+</button>'
+        +'</div>'
+        +'<button onclick="deleteLuggage('+i+')" style="background:none;border:none;color:var(--text-soft);cursor:pointer;font-size:16px;font-family:var(--font);">✕</button>'
+        +'</div>';
+    }).join('');
+  } else {
+    list.innerHTML=items.map(function(item,i){
+      return '<div class="luggage-item" draggable="true" data-idx="'+i+'">'
+        +HANDLE_SVG
+        +'<div class="luggage-check '+(item.done?'checked':'')+'" onclick="toggleLuggage('+i+')"><span class="check-mark">✓</span></div>'
+        +'<div class="luggage-name '+(item.done?'done':'')+'" style="flex:1">'+esc(item.name)
+        +(item.note?'<div style="font-size:13px;color:var(--text-soft);font-weight:400;margin-top:2px;">'+esc(item.note)+'</div>':'')
+        +'</div>'
+        +'<div class="qty-control">'
+        +'<button class="qty-btn" onclick="changeQty('+i+',-1)">-</button>'
+        +'<span class="qty-num">'+(item.qty||1)+'</span>'
+        +'<button class="qty-btn" onclick="changeQty('+i+',1)">+</button>'
+        +'</div>'
+        +'<button onclick="deleteLuggage('+i+')" style="background:none;border:none;color:var(--text-soft);cursor:pointer;font-size:16px;font-family:var(--font);">✕</button>'
+        +'</div>';
+    }).join('');
+  }
+
+  bindDrag();
+}
+renderLuggage();
+
+// ============================================================
+// 拖曳排序（桌機 drag + 手機 touch 雙支援）
+// ============================================================
+var dragSrcIdx=null;
+var touchStartY=0;
+var touchItem=null;
+var touchClone=null;
+var touchOverIdx=null;
+
+function bindDrag(){
+  var list=document.getElementById('luggage-list');
+  var items=list.querySelectorAll('[draggable="true"]');
+
+  items.forEach(function(el){
+    // ── 桌機 drag events ──
+    el.addEventListener('dragstart',function(e){
+      dragSrcIdx=parseInt(el.getAttribute('data-idx'));
+      el.classList.add('dragging');
+      e.dataTransfer.effectAllowed='move';
+    });
+    el.addEventListener('dragend',function(){
+      el.classList.remove('dragging');
+      list.querySelectorAll('.drag-over').forEach(function(x){x.classList.remove('drag-over');});
+    });
+    el.addEventListener('dragover',function(e){
+      e.preventDefault();
+      e.dataTransfer.dropEffect='move';
+      list.querySelectorAll('.drag-over').forEach(function(x){x.classList.remove('drag-over');});
+      el.classList.add('drag-over');
+    });
+    el.addEventListener('drop',function(e){
+      e.preventDefault();
+      var targetIdx=parseInt(el.getAttribute('data-idx'));
+      if(dragSrcIdx===null||dragSrcIdx===targetIdx)return;
+      reorder(dragSrcIdx,targetIdx);
+      dragSrcIdx=null;
+    });
+
+    // ── 手機 touch events（透過把手觸發）──
+    var handle=el.querySelector('.drag-handle');
+    handle.addEventListener('touchstart',function(e){
+      touchItem=el;
+      touchSrcIdx=parseInt(el.getAttribute('data-idx'));
+      touchStartY=e.touches[0].clientY;
+
+      // 建立跟手的幽靈元素
+      touchClone=el.cloneNode(true);
+      touchClone.style.cssText='position:fixed;left:16px;right:16px;z-index:500;opacity:0.85;pointer-events:none;border-radius:12px;box-shadow:0 8px 24px rgba(184,169,217,0.35);';
+      var rect=el.getBoundingClientRect();
+      touchClone.style.top=rect.top+'px';
+      document.body.appendChild(touchClone);
+      el.style.opacity='0.3';
+      e.preventDefault();
+    },{passive:false});
+
+    handle.addEventListener('touchmove',function(e){
+      if(!touchClone)return;
+      e.preventDefault();
+      var y=e.touches[0].clientY;
+      var rect=touchItem.getBoundingClientRect();
+      touchClone.style.top=(rect.top+(y-touchStartY))+'px';
+
+      // 找出目前懸停的項目
+      var allItems=list.querySelectorAll('[draggable="true"]');
+      var found=null;
+      allItems.forEach(function(it){
+        var r=it.getBoundingClientRect();
+        if(y>=r.top&&y<=r.bottom) found=it;
+      });
+      list.querySelectorAll('.drag-over').forEach(function(x){x.classList.remove('drag-over');});
+      if(found&&found!==touchItem){
+        found.classList.add('drag-over');
+        touchOverIdx=parseInt(found.getAttribute('data-idx'));
+      } else {
+        touchOverIdx=null;
+      }
+    },{passive:false});
+
+    handle.addEventListener('touchend',function(){
+      if(touchClone){touchClone.remove();touchClone=null;}
+      if(touchItem)touchItem.style.opacity='';
+      list.querySelectorAll('.drag-over').forEach(function(x){x.classList.remove('drag-over');});
+      if(touchSrcIdx!==null&&touchOverIdx!==null&&touchSrcIdx!==touchOverIdx){
+        reorder(touchSrcIdx,touchOverIdx);
+      }
+      touchItem=null; touchSrcIdx=null; touchOverIdx=null;
+    });
+  });
+}
+
+var touchSrcIdx=null;
+
+function reorder(from,to){
+  var arr=luggageData[currentLuggageCat];
+  var moved=arr.splice(from,1)[0];
+  arr.splice(to,0,moved);
+  localStorage.setItem('bangkok_2027_luggage',JSON.stringify(luggageData));
+  renderLuggage();
+}
+
+// 燈箱
+function openLightbox(encodedSrc){
+  document.getElementById('lightbox-img').src=decodeURIComponent(encodedSrc);
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('open');
+  document.getElementById('lightbox-img').src='';
+}
+</script>
+</body>
+</html>
